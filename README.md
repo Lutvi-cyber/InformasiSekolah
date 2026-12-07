@@ -6,14 +6,7 @@ Project ini merupakan aplikasi desktop sederhana yang dibuat untuk membantu peng
 - Mengelola jadwal pelajaran.
 - Menambahkan dan mengelola pengumuman sekolah.
 - Menampilkan jumlah siswa, guru, jadwal, dan pengumuman.
-
-## Teknologi yang Digunakan
-- Java
-- JavaFX
-- Maven
-- JUnit 5
-- CSS
-
+  
 ## Struktur Program
 Project ini menggunakan konsep MVC (Model, View, Controller):
 - **Model:** Mengelola data dan proses program.
