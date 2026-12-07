@@ -1,23 +1,31 @@
 # Sistem Informasi SMA Suzuran
-
-Aplikasi desktop untuk mengelola informasi sekolah menggunakan Java dan JavaFX.
+Project ini merupakan aplikasi desktop sederhana yang dibuat untuk membantu pengelolaan informasi di SMA Suzuran.
 
 ## Fitur
-- Data Siswa
-- Data Guru
-- Jadwal Pelajaran
-- Pengumuman Sekolah
-- Statistik Sekolah
+- Mengelola data siswa dan guru.
+- Mengelola jadwal pelajaran.
+- Menambahkan dan mengelola pengumuman sekolah.
+- Menampilkan jumlah siswa, guru, jadwal, dan pengumuman.
 
-## Teknologi
+## Teknologi yang Digunakan
 - Java
 - JavaFX
 - Maven
-- NetBeans IDE
+- JUnit 5
+- CSS
+
+## Struktur Program
+Project ini menggunakan konsep MVC (Model, View, Controller):
+- **Model:** Mengelola data dan proses program.
+- **View:** Menampilkan tampilan aplikasi.
+- **Controller:** Mengatur interaksi antara tampilan dan data.
 
 ## Cara Menjalankan
-1. Clone repository.
-2. Buka project di NetBeans.
-3. Jalankan aplikasi melalui NetBeans.
+1. Clone repository ini.
+2. Buka project menggunakan NetBeans.
+3. Tunggu sampai proses download dependency selesai.
+4. Jalankan file `App.java`.
 
+---
 
+Project ini dibuat sebagai bagian dari pembelajaran pemrograman Java dan penerapan konsep MVC.
