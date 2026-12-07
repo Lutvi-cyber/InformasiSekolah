@@ -1,84 +1,74 @@
 package com.mycompany.informasisekolah;
 
+import com.mycompany.informasisekolah.controller.*;
+import com.mycompany.informasisekolah.model.*;
+import com.mycompany.informasisekolah.view.*;
+import java.io.IOException;
+import java.nio.file.Path;
 import javafx.application.Application;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-/**
- * Aplikasi GUI JavaFX - Sistem Informasi SMA SUZURAN.
- * Tahap 1: desain antarmuka (BorderPane, TabPane, GridPane, VBox, HBox)
- * Tahap 2: event handling (setOnAction)
- * Tahap 3: validasi & Alert (kolom kosong, format angka/jam, ID duplikat, jadwal bentrok)
- *
- * Fitur: data siswa & guru (tambah/ubah/hapus/cari/filter), jadwal pelajaran,
- * papan pengumuman, dan ringkasan statistik.
- */
+/** Titik masuk aplikasi Sistem Informasi SMA Suzuran. */
 public class App extends Application {
-
-    private static final String FILE_DATA = "data_sekolah.dat";
-    private static final String FILE_JADWAL = "data_jadwal.dat";
-    private static final String FILE_PENGUMUMAN = "data_pengumuman.dat";
-
-    private final Sekolah sekolah = new Sekolah("SMA SUZURAN");
-    private Label lblStatistik;
+    private static final int LEBAR = 1080, TINGGI = 680;
+    private final Label statistik = new Label();
+    private Sekolah sekolah;
 
     @Override
     public void start(Stage stage) {
-        sekolah.muatDariFile(FILE_DATA);
-        sekolah.muatJadwal(FILE_JADWAL);
-        sekolah.muatPengumuman(FILE_PENGUMUMAN);
-
-        // ===== Header: judul + statistik =====
-        Label judul = new Label("SISTEM INFORMASI " + sekolah.getNamaSekolah().toUpperCase());
-        judul.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;");
-        lblStatistik = new Label();
-        lblStatistik.setStyle("-fx-text-fill: white;");
-        VBox header = new VBox(4, judul, lblStatistik);
-        header.setAlignment(Pos.CENTER);
-        header.setPadding(new Insets(15));
-        header.setStyle("-fx-background-color: #1f6f9f;");
-        perbaruiStatistik();
-
-        // ===== Tab =====
-        Runnable onBerubah = this::perbaruiStatistik;
-        PanelOrang panelOrang = new PanelOrang(sekolah, onBerubah);
-        PanelJadwal panelJadwal = new PanelJadwal(sekolah, onBerubah);
-        PanelPengumuman panelPengumuman = new PanelPengumuman(sekolah, onBerubah);
-
-        Tab tabOrang = new Tab("Siswa & Guru", panelOrang);
-        Tab tabJadwal = new Tab("Jadwal Pelajaran", panelJadwal);
-        Tab tabPengumuman = new Tab("Pengumuman", panelPengumuman);
-        TabPane tabPane = new TabPane(tabOrang, tabJadwal, tabPengumuman);
-        tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
-        tabJadwal.setOnSelectionChanged(e -> {
-            if (tabJadwal.isSelected()) panelJadwal.segarkanGuru();
-        });
-
-        BorderPane root = new BorderPane();
-        root.setTop(header);
-        root.setCenter(tabPane);
-
-        stage.setTitle("Informasi " + sekolah.getNamaSekolah());
-        stage.setScene(new Scene(root, 960, 600));
+        PenyimpananData penyimpanan = new PenyimpananData(Path.of("."));
+        try {
+            sekolah = penyimpanan.muat();
+        } catch (IOException e) {
+            Notifikasi.galat("Data tidak terbaca (" + e.getMessage()
+                    + "). Pindahkan file .dat ke folder cadangan, lalu jalankan lagi.");
+            return;
+        }
+        Scene scene = new Scene(susunTampilan(penyimpanan), LEBAR, TINGGI);
+        scene.getStylesheets().add(App.class.getResource("/gaya.css").toExternalForm());
+        stage.setTitle("SMA Suzuran");
+        stage.setScene(scene);
         stage.show();
     }
+    private BorderPane susunTampilan(PenyimpananData penyimpanan) {
+        Aksi aksi = new Aksi(sekolah, penyimpanan, this::perbaruiStatistik);
+        OrangView orang = new OrangView();
+        JadwalView jadwal = new JadwalView();
+        PengumumanView pengumuman = new PengumumanView();
+        OrangController orangController = new OrangController(sekolah, orang, aksi);
+        JadwalController jadwalController = new JadwalController(sekolah, jadwal, aksi);
+        PengumumanController pengumumanController = new PengumumanController(sekolah, pengumuman, aksi);
 
+        TabPane tab = new TabPane(
+                buatTab("Siswa & Guru", orang, orangController::segarkan),
+                buatTab("Jadwal", jadwal, jadwalController::segarkan),
+                buatTab("Pengumuman", pengumuman, pengumumanController::segarkan));
+        tab.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+
+        Label judul = new Label("SMA Suzuran");
+        judul.getStyleClass().add("judul-aplikasi");
+        VBox kepala = new VBox(4, judul, statistik);
+        kepala.getStyleClass().add("kepala");
+        perbaruiStatistik();
+        BorderPane akar = new BorderPane(tab);
+        akar.setTop(kepala);
+        return akar;
+    }
+    private Tab buatTab(String judul, Halaman isi, Runnable segarkan) {
+        Tab tab = new Tab(judul, isi);
+        tab.setOnSelectionChanged(e -> {
+            if (tab.isSelected()) segarkan.run();
+        });
+        return tab;
+    }
     private void perbaruiStatistik() {
-        lblStatistik.setText("Siswa: " + sekolah.hitungPeran("Siswa")
-                + "   |   Guru: " + sekolah.hitungPeran("Guru")
-                + "   |   Jadwal: " + sekolah.getDaftarJadwal().size()
-                + "   |   Pengumuman: " + sekolah.getDaftarPengumuman().size());
+        statistik.setText(String.format("%d siswa, %d guru, %d jadwal, %d pengumuman",
+                sekolah.hitungPeran(Peran.Siswa), sekolah.hitungPeran(Peran.Guru),
+                sekolah.getDaftarJadwal().size(), sekolah.getDaftarPengumuman().size()));
     }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
+    /** @param args argumen baris perintah */
+    public static void main(String[] args) { launch(args); }
 }

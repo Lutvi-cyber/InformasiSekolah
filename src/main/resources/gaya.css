@@ -1,0 +1,19 @@
+.root { -fx-font-size: 13px; -fx-background-color: #eef1f6; -fx-accent: #24477a; -fx-focus-color: #d99a00; }
+.kepala { -fx-background-color: #172a46; -fx-padding: 18 24; -fx-border-color: #e6a700; -fx-border-width: 0 0 4 0; }
+.kepala .label { -fx-text-fill: #dbe4f3; }
+.kepala .judul-aplikasi { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: white; }
+.tab { -fx-background-color: white; -fx-padding: 8 18; }
+.tab:selected { -fx-border-color: #24477a; -fx-border-width: 0 0 3 0; }
+.tab-pane > .tab-content-area { -fx-padding: 16; }
+.kartu { -fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18; }
+.judul-kartu { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #172a46; }
+.text-field, .combo-box { -fx-min-height: 34; }
+.button { -fx-padding: 8 14; -fx-background-radius: 6; -fx-cursor: hand; }
+.button.utama { -fx-background-color: #24477a; -fx-text-fill: white; }
+.button.biasa { -fx-background-color: #e3e8f0; -fx-text-fill: #172a46; }
+.button.bahaya { -fx-background-color: #fbe7e7; -fx-text-fill: #a12626; }
+.button:hover { -fx-opacity: 0.85; }
+.button:focused { -fx-border-color: #d99a00; -fx-border-radius: 6; -fx-border-width: 2; }
+.table-row-cell { -fx-cell-size: 34; }
+.status { -fx-text-fill: #1d6b43; }
