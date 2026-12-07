@@ -1,19 +1,23 @@
 # Sistem Informasi SMA Suzuran
 
-Aplikasi JavaFX untuk mengelola siswa, guru, jadwal pelajaran, dan pengumuman.
+Aplikasi desktop untuk mengelola informasi sekolah menggunakan Java dan JavaFX.
 
-## Struktur MVC
-- `model/`: data, aturan bisnis (`Sekolah`, `RentangJam`), penyimpanan file
-- `view/`: tampilan JavaFX tanpa logika bisnis; gaya di `resources/gaya.css`
-- `controller/`: menangani event dan menghubungkan view dengan model
+## Fitur
+- Data Siswa
+- Data Guru
+- Jadwal Pelajaran
+- Pengumuman Sekolah
+- Statistik Sekolah
 
-## Prasyarat
-JDK 17 atau lebih baru, Maven 3.8+
+## Teknologi
+- Java
+- JavaFX
+- Maven
+- NetBeans IDE
 
-## Menjalankan
-    mvn clean javafx:run
+## Cara Menjalankan
+1. Clone repository.
+2. Buka project di NetBeans.
+3. Jalankan aplikasi melalui NetBeans.
 
-## Pengujian
-    mvn test
 
-Di NetBeans: klik kanan proyek, pilih Test.
